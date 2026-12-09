@@ -679,6 +679,7 @@
         <select id="r-recurring">
           <option value="none" ${!item || item?.recurring==='none'?'selected':''}>None</option>
           <option value="weekly" ${item?.recurring==='weekly'?'selected':''}>Weekly</option>
+          <option value="bi-weekly" ${item?.recurring==='bi-weekly'?'selected':''}>Bi-Weekly</option>
           <option value="monthly" ${item?.recurring==='monthly'?'selected':''}>Monthly</option>
           <option value="yearly" ${item?.recurring==='yearly'?'selected':''}>Yearly</option>
         </select>
@@ -711,6 +712,8 @@
       } else if (r.recurring === 'monthly') {
         const d = parse(r.date); d.setMonth(d.getMonth()+1); r.date = d.toISOString().slice(0,10);
       } else if (r.recurring === 'weekly') {
+        const d = parse(r.date); d.setDate(d.getDate()+7); r.date = d.toISOString().slice(0,10);
+      } else if (r.recurring === 'bi-weekly') {
         const d = parse(r.date); d.setDate(d.getDate()+7); r.date = d.toISOString().slice(0,10);
       } else {
         r.done = true;
